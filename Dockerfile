@@ -10,8 +10,7 @@ RUN apt-get update && apt-get install -y \
     zip \
     unzip \
     nodejs \
-    npm \
-    nginx
+    npm
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -27,6 +26,9 @@ WORKDIR /var/www
 
 # Copy existing application directory contents
 COPY . /var/www
+
+# Copy .env.example to .env if .env doesn't exist
+RUN cp .env.example .env
 
 # Install dependencies
 RUN composer install --no-dev --optimize-autoloader
