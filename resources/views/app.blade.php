@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Laravel 12 + React</title>
+    <title>SIMS-PPOB-AGUNG-ALFATAH</title>
     @viteReactRefresh
     @vite(['resources/js/app.jsx'])
   </head>

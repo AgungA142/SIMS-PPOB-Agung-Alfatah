@@ -38,6 +38,46 @@ export const useProfile = (initialProfileData) => {
         }));
     };
 
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            console.log('File selected:', {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                sizeInKB: (file.size / 1024).toFixed(2) + ' KB'
+            });
+
+            const allowedTypes = ['image/jpeg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Format gambar tidak sesuai. Gunakan format JPEG atau PNG.');
+                e.target.value = '';
+                return;
+            }
+
+            const maxSize = 100 * 1024;
+            if (file.size > maxSize) {
+                alert(`Ukuran file terlalu besar. Maksimal ${maxSize / 1024}KB. File Anda: ${(file.size / 1024).toFixed(2)}KB`);
+                e.target.value = '';
+                return;
+            }
+
+            console.log('File validation passed, setting image...');
+
+            setSelectedImage(file);
+            const reader = new FileReader();
+            reader.onload = () => {
+                setImagePreview(reader.result);
+                console.log('Image preview set successfully');
+            };
+            reader.onerror = (error) => {
+                console.error('Error reading file:', error);
+                alert('Error membaca file. Silakan coba lagi.');
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
     const handleEditToggle = () => {
         setIsEditing(!isEditing);
         if (!isEditing) {
@@ -95,7 +135,7 @@ export const useProfile = (initialProfileData) => {
         formData,
         setFormData,
         isEditing,
-        setIsEditing,
+        setIsEditing,  // Pastikan ini di-return
         loading,
         setLoading,
         selectedImage,
@@ -103,6 +143,7 @@ export const useProfile = (initialProfileData) => {
         imagePreview,
         setImagePreview,
         handleInputChange,
+        handleImageChange,
         handleEditToggle,
         handleLogout,
         getProfileImage

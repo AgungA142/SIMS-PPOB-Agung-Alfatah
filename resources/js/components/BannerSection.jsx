@@ -19,9 +19,9 @@ const BannerSection = ({ banners = [] }) => {
                 </h3>
 
                 <div className="flex space-x-4 overflow-x-auto pb-4">
-                    {bannersToShow.map((banner) => (
+                    {bannersToShow.map((banner, index) => (
                         <div
-                            key={banner.id}
+                            key={`banner-${banner.id || banner.banner_name || index}-${index}`}
                             className={`${banner.color || 'bg-red-500'} rounded-xl p-6 text-white min-w-[300px] flex-shrink-0 relative overflow-hidden cursor-pointer hover:shadow-lg transition-shadow`}
                         >
                             {/* Background image */}

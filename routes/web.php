@@ -5,6 +5,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Profile;
+use App\Http\Controllers\Transaction;
 
 Route::get('/', function () {
     return view('welcome');
@@ -35,4 +36,12 @@ Route::middleware(['web'])->group(function () {
     Route::get('/account', [Profile::class, 'index'])->name('account');
     Route::put('/profile/update', [Profile::class, 'update'])->name('profile.update');
     Route::put('/profile/image', [Profile::class, 'updateImage'])->name('profile.image');
+
+    // Transaction routes
+    Route::get('/topup', [Transaction::class, 'topupPage'])->name('topup-page');
+    Route::get('/purchase/{serviceCode}', [Transaction::class, 'purchasePage'])->name('purchase-page');
+    Route::post('/topup', [Transaction::class, 'topup'])->name('topup');
+    Route::post('/transaction', [Transaction::class, 'transaction'])->name('transaction');
+    Route::get('/transaction', [Transaction::class, 'transactionHistoryPage'])->name('transaction-page');
+    Route::get('/transaction/history', [Transaction::class, 'getTransactionHistory'])->name('transaction-history');
 });

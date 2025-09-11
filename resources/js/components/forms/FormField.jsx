@@ -8,13 +8,20 @@ const FormField = ({
     error,
     showPassword,
     onTogglePassword,
+    className = '',
     ...props
 }) => {
     const isPasswordField = type === 'password';
     const inputType = isPasswordField && showPassword ? 'text' : type;
 
+    // Handle both react-hook-form register and regular props
+    const inputProps = register ? {
+        ...register,
+        ...props
+    } : props;
+
     return (
-        <div className="relative">
+        <div className="relative mb-4">
             {icon && (
                 <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 z-10">
                     {icon}
@@ -24,16 +31,15 @@ const FormField = ({
             <input
                 type={inputType}
                 placeholder={placeholder}
-                {...register}
+                {...inputProps}
                 className={`w-full pl-10 ${isPasswordField ? 'pr-12' : 'pr-4'} py-2.5 border rounded focus:outline-none focus:ring-1 text-sm ${
                     error
                         ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
                         : 'border-gray-300 focus:ring-gray-400 focus:border-gray-400'
-                }`}
-                {...props}
+                } ${className}`}
             />
 
-            {isPasswordField && (
+            {isPasswordField && onTogglePassword && (
                 <button
                     type="button"
                     onClick={onTogglePassword}

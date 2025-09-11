@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
+import FormField from '../components/forms/FormField';
 import { useProfile } from '../hooks/useProfile';
-import { useImageHandler } from '../hooks/useImageHandler';
 import { useSaveProfile } from '../hooks/useSaveProfile';
 
 const Account = ({ profileData: initialProfileData }) => {
@@ -10,22 +10,21 @@ const Account = ({ profileData: initialProfileData }) => {
         setProfileData,
         formData,
         isEditing,
+        setIsEditing,
         loading,
         setLoading,
         selectedImage,
         setSelectedImage,
         imagePreview,
         setImagePreview,
-        setIsEditing,
         handleInputChange,
+        handleImageChange,
         handleEditToggle,
         handleLogout,
         getProfileImage
     } = useProfile(initialProfileData);
 
-    const { handleImageChange } = useImageHandler(setSelectedImage, setImagePreview);
-
-    const { handleSave } = useSaveProfile(
+    const { handleSave, handleImageOnly } = useSaveProfile(
         setLoading,
         setProfileData,
         setIsEditing,
@@ -37,7 +36,7 @@ const Account = ({ profileData: initialProfileData }) => {
         <div className="min-h-screen bg-gray-50">
             <Navbar />
 
-            <div className="max-w-md mx-auto py-12 px-4">
+            <div className="max-w-3xl mx-auto py-12 px-4">
                 {/* Profile Image */}
                 <div className="text-center mb-8">
                     <div className="relative inline-block">
@@ -81,23 +80,21 @@ const Account = ({ profileData: initialProfileData }) => {
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                             Email
                         </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <FormField
+                            type="email"
+                            placeholder="Email"
+                            icon={
+                                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                                 </svg>
-                            </div>
-                            <input
-                                type="email"
-                                name="email"
-                                value={formData.email || ''}
-                                onChange={handleInputChange}
-                                disabled={true}
-                                className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md bg-gray-100 text-gray-500 cursor-not-allowed"
-                                placeholder="Email"
-                            />
-                        </div>
+                            }
+                            name="email"
+                            value={formData.email || ''}
+                            onChange={handleInputChange}
+                            disabled={true}
+                            className="bg-gray-100 text-gray-500 cursor-not-allowed py-3"
+                        />
                     </div>
 
                     {/* First Name Field */}
@@ -105,25 +102,21 @@ const Account = ({ profileData: initialProfileData }) => {
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                             Nama Depan
                         </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <FormField
+                            type="text"
+                            placeholder="Nama Depan"
+                            icon={
+                                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                                 </svg>
-                            </div>
-                            <input
-                                type="text"
-                                name="first_name"
-                                value={formData.first_name || ''}
-                                onChange={handleInputChange}
-                                disabled={!isEditing}
-                                className={`w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md ${
-                                    isEditing ? 'bg-white' : 'bg-gray-100'
-                                }`}
-                                placeholder="Nama Depan"
-                                required
-                            />
-                        </div>
+                            }
+                            name="first_name"
+                            value={formData.first_name || ''}
+                            onChange={handleInputChange}
+                            disabled={!isEditing}
+                            className={`${isEditing ? 'bg-white' : 'bg-gray-100'} py-3`}
+                            required
+                        />
                     </div>
 
                     {/* Last Name Field */}
@@ -131,25 +124,21 @@ const Account = ({ profileData: initialProfileData }) => {
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                             Nama Belakang
                         </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <FormField
+                            type="text"
+                            placeholder="Nama Belakang"
+                            icon={
+                                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                                 </svg>
-                            </div>
-                            <input
-                                type="text"
-                                name="last_name"
-                                value={formData.last_name || ''}
-                                onChange={handleInputChange}
-                                disabled={!isEditing}
-                                className={`w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md ${
-                                    isEditing ? 'bg-white' : 'bg-gray-100'
-                                }`}
-                                placeholder="Nama Belakang"
-                                required
-                            />
-                        </div>
+                            }
+                            name="last_name"
+                            value={formData.last_name || ''}
+                            onChange={handleInputChange}
+                            disabled={!isEditing}
+                            className={`${isEditing ? 'bg-white' : 'bg-gray-100'} py-3`}
+                            required
+                        />
                     </div>
 
                     {/* Action Buttons */}

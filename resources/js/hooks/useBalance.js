@@ -1,40 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export const useBalance = (initialAmount = 0) => {
-    const [balance, setBalance] = useState({
-        amount: initialAmount,
-        isVisible: false
-    });
+export const useBalance = (initialBalance = 0) => {
+    const [currentBalance, setCurrentBalance] = useState(initialBalance);
+    const [showBalance, setShowBalance] = useState(false);
 
-    const toggleVisibility = () => {
-        setBalance(prev => ({
-            ...prev,
-            isVisible: !prev.isVisible
-        }));
+    useEffect(() => {
+        setCurrentBalance(initialBalance);
+    }, [initialBalance]);
+
+    const toggleBalanceVisibility = () => {
+        setShowBalance(!showBalance);
     };
 
-    const updateAmount = (newAmount) => {
-        setBalance(prev => ({
-            ...prev,
-            amount: newAmount
-        }));
-    };
-
-    const formatBalance = () => {
-        return new Intl.NumberFormat('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0
-        }).format(balance.amount);
+    const updateBalance = (newBalance) => {
+        setCurrentBalance(newBalance);
+        setShowBalance(true);
     };
 
     return {
-        balance,
-        toggleVisibility,
-        updateAmount,
-        formatBalance,
-        isVisible: balance.isVisible,
-        amount: balance.amount
+        currentBalance,
+        showBalance,
+        toggleBalanceVisibility,
+        updateBalance
     };
 };

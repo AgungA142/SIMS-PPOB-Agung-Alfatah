@@ -18,15 +18,27 @@ const ServicesSection = ({ services = [] }) => {
 
     const servicesToShow = services.length > 0 ? services : defaultServices;
 
+    const handleServiceClick = (service) => {
+        const serviceCode = service.service_code || service.id;
+        const serviceName = service.service_name || service.name;
+
+        console.log(`Service clicked: ${serviceName}`);
+
+        // Navigate to purchase page with service code
+        if (serviceCode) {
+            window.location.href = `/purchase/${serviceCode}`;
+        }
+    };
+
     return (
         <div className="bg-white py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-6 lg:grid-cols-12 gap-6">
-                    {servicesToShow.map((service) => (
+                    {servicesToShow.map((service, index) => (
                         <div
-                            key={service.id}
+                            key={`service-${service.service_code || service.id || index}-${index}`}
                             className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity"
-                            onClick={() => console.log(`Service clicked: ${service.name}`)}
+                            onClick={() => handleServiceClick(service)}
                         >
                             <div className="w-16 h-16 mb-2">
                                 <img

@@ -27,22 +27,4 @@ export const authService = {
         });
         return response.data;
     },
-
-    async forgotPassword(email) {
-        const response = await axios.post('/forgot-password', { email }, {
-            headers: createHeaders()
-        });
-        return response.data;
-    },
-
-    async resetPassword(token, password, passwordConfirmation) {
-        const response = await axios.post('/reset-password', {
-            token,
-            password,
-            password_confirmation: passwordConfirmation
-        }, {
-            headers: createHeaders()
-        });
-        return response.data;
-    }
 };
