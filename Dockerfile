@@ -27,7 +27,7 @@ WORKDIR /var/www
 # Copy existing application directory contents
 COPY . /var/www
 
-# Copy .env.example to .env if .env doesn't exist
+# Copy .env.example to .env
 RUN cp .env.example .env
 
 # Install dependencies
@@ -45,8 +45,8 @@ RUN php artisan config:cache
 RUN php artisan route:cache
 RUN php artisan view:cache
 
-# Expose port
-EXPOSE 8000
+# Expose port (Railway will set this dynamically)
+EXPOSE $PORT
 
-# Start command
-CMD php artisan serve --host=0.0.0.0 --port=8000
+# Start command using Railway's PORT environment variable
+CMD php artisan serve --host=0.0.0.0 --port=${PORT:-8000}
