@@ -36,8 +36,6 @@ RUN chown -R www-data:www-data /var/www
 RUN chmod -R 755 /var/www/storage
 RUN chmod -R 755 /var/www/bootstrap/cache
 
-# Generate application key and optimize
-RUN php artisan key:generate --force
 RUN php artisan route:cache
 RUN php artisan view:cache
 
