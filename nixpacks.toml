@@ -1,0 +1,5 @@
+[phases.build]
+cmd = "./build.sh"
+
+[phases.start]
+cmd = "sh ./start.sh"
