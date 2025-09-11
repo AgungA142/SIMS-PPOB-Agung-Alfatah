@@ -8,7 +8,12 @@ use App\Http\Controllers\Profile;
 use App\Http\Controllers\Transaction;
 
 Route::get('/', function () {
-    return view('welcome');
+    return Inertia::render('Welcome', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+        'laravelVersion' => app()->version(),
+        'phpVersion' => PHP_VERSION,
+    ]);
 });
 
 Route::get('/hello', function () {

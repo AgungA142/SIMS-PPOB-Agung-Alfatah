@@ -2,11 +2,11 @@ import React from 'react';
 
 const BannerSection = ({ banners = [] }) => {
     const defaultBanners = [
-        { id: 1, title: 'Saldo Gratis!', description: 'Gabung SIMS PPOB gratis dapatkan bonus 10.000 saldo untuk transaksi awal', image: '/storage/assets/images/banner-1.png', color: 'bg-red-500' },
-        { id: 2, title: 'Diskon listrik!', description: 'Bayar listrik lebih murah dengan cashback hingga 10%', image: '/storage/assets/images/banner-2.png', color: 'bg-pink-400' },
-        { id: 3, title: 'Promo makan!', description: 'Dapatkan voucher makan gratis untuk setiap transaksi minimal 50rb', image: '/storage/assets/images/banner-3.png', color: 'bg-cyan-400' },
-        { id: 4, title: 'Cashback 25%', description: 'Untuk semua pembayaran voucher game dapatkan cashback', image: '/storage/assets/images/banner-4.png', color: 'bg-gray-600' },
-        { id: 5, title: 'Buy 1 Get 2!', description: 'Beli 1 voucher game dapatkan 2 voucher game gratis', image: '/storage/assets/images/banner-5.png', color: 'bg-amber-600' },
+        { id: 1, title: 'Saldo Gratis!', description: 'Gabung SIMS PPOB gratis dapatkan bonus 10.000 saldo untuk transaksi awal', image: '/storage/assets/images/banner-1.png' },
+        { id: 2, title: 'Diskon listrik!', description: 'Bayar listrik lebih murah dengan cashback hingga 10%', image: '/storage/assets/images/banner-2.png' },
+        { id: 3, title: 'Promo makan!', description: 'Dapatkan voucher makan gratis untuk setiap transaksi minimal 50rb', image: '/storage/assets/images/banner-3.png' },
+        { id: 4, title: 'Cashback 25%', description: 'Untuk semua pembayaran voucher game dapatkan cashback', image: '/storage/assets/images/banner-4.png' },
+        { id: 5, title: 'Buy 1 Get 2!', description: 'Beli 1 voucher game dapatkan 2 voucher game gratis', image: '/storage/assets/images/banner-5.png' },
     ];
 
     const bannersToShow = banners.length > 0 ? banners : defaultBanners;
