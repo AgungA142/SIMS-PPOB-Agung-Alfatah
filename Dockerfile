@@ -27,9 +27,6 @@ WORKDIR /var/www
 # Copy existing application directory contents
 COPY . /var/www
 
-# Copy .env.example to .env
-RUN cp .env.example .env
-
 # Install dependencies
 RUN composer install --no-dev --optimize-autoloader
 RUN npm install && npm run build
@@ -41,7 +38,6 @@ RUN chmod -R 755 /var/www/bootstrap/cache
 
 # Generate application key and optimize
 RUN php artisan key:generate --force
-RUN php artisan config:cache
 RUN php artisan route:cache
 RUN php artisan view:cache
 
