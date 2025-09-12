@@ -28,7 +28,7 @@ const Navbar = () => {
                         className="flex items-center hover:opacity-80 transition-opacity"
                     >
                         <img
-                            src="/storage/assets/images/logo.png"
+                            src="images/logo.png"
                             alt="Logo"
                             className="w-6 h-6 mr-2"
                         />

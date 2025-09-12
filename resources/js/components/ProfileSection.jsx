@@ -13,12 +13,12 @@ const ProfileSection = ({ profileData, balance }) => {
                                 profileData.profile_image !== 'null' &&
                                 profileData.profile_image.trim() !== ''
                                     ? profileData.profile_image
-                                    : '/storage/assets/images/ProfilePhoto.png'
+                                    : 'images/profile-photo.png'
                             }
                             alt="Profile"
                             className="w-16 h-16 rounded-full object-cover mb-3"
                             onError={(e) => {
-                                e.target.src = '/storage/assets/images/ProfilePhoto.png';
+                                e.target.src = 'images/profile-photo.png';
                             }}
                         />
                         <div>

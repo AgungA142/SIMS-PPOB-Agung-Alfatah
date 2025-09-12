@@ -43,7 +43,7 @@ const Modal = ({
                     textColor: 'text-red-400 hover:text-red-500',
                     icon: (
                         <div>
-                            <img src="/storage/assets/images/Logo.png" alt="Logo" className="h-auto w-auto" />
+                            <img src="images/logo.png" alt="Logo" className="h-auto w-auto" />
                         </div>
                     )
                 };
@@ -54,7 +54,7 @@ const Modal = ({
                     textColor: 'text-red-400 hover:text-red-500',
                     icon: (
                         <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                            <img src="/storage/assets/images/Logo.png" alt="Logo" className="h-6 w-6" />
+                            <img src="images/logo.png" alt="Logo" className="h-6 w-6" />
                         </div>
                     )
                 };

@@ -22,7 +22,7 @@ const Login = () => {
         <AuthLayout
             title="Masuk atau buat akun"
             subtitle="untuk memulai"
-            illustration="storage/assets/images/Illustrasi Login.png"
+            illustration="images/illustrasi-login.png"
             illustrationAlt="Login Illustration"
         >
             {/* Login Form */}

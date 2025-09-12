@@ -45,7 +45,7 @@ const Account = ({ profileData: initialProfileData }) => {
                             alt="Profile"
                             className="w-24 h-24 rounded-full object-cover mx-auto"
                             onError={(e) => {
-                                e.target.src = '/storage/assets/images/ProfilePhoto.png';
+                                e.target.src = 'images/profile-photo.png';
                             }}
                         />
                         {isEditing && (

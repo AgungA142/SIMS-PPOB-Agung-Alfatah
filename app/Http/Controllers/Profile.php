@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\RequestException;
 
 class Profile extends Controller
 {
@@ -223,16 +225,12 @@ class Profile extends Controller
     }
 
     /**
-     * Update profile image via API
+     * Update profile image via API using Guzzle
      */
     private function updateProfileImage($token, $file)
     {
         try {
             $apiUrl = env('api_base_url');
-            $headers = [
-                'Authorization' => 'Bearer ' . $token,
-                'Accept' => 'application/json'
-            ];
 
             Log::info('Updating profile image', [
                 'file_name' => $file->getClientOriginalName(),
@@ -240,15 +238,35 @@ class Profile extends Controller
                 'file_type' => $file->getClientMimeType()
             ]);
 
-            // Upload image using multipart/form-data
-            $response = Http::withHeaders($headers)
-                ->attach('file', $file->get(), $file->getClientOriginalName())
-                ->put($apiUrl . '/profile/image');
+            // Create Guzzle client
+            $client = new Client();
 
-            $data = $response->json();
+            // Prepare multipart form data
+            $multipart = [
+                [
+                    'name' => 'file',
+                    'contents' => fopen($file->getRealPath(), 'r'),
+                    'filename' => $file->getClientOriginalName(),
+                    'headers' => [
+                        'Content-Type' => $file->getClientMimeType()
+                    ]
+                ]
+            ];
+
+            // Make the request
+            $response = $client->request('PUT', $apiUrl . '/profile/image', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                    'Accept' => 'application/json'
+                ],
+                'multipart' => $multipart,
+                'timeout' => 30 // 30 seconds timeout
+            ]);
+
+            $data = json_decode($response->getBody()->getContents(), true);
             Log::info('Profile image update API response', ['response' => $data]);
 
-            if ($response->successful() && isset($data['status'])) {
+            if ($response->getStatusCode() === 200 && isset($data['status'])) {
                 if ($data['status'] === 0) {
                     return [
                         'success' => true,
@@ -267,25 +285,56 @@ class Profile extends Controller
                 }
             } else {
                 Log::warning('Profile image update failed', [
-                    'status' => $response->status(),
+                    'status' => $response->getStatusCode(),
                     'response' => $data
                 ]);
 
                 return [
                     'success' => false,
                     'message' => 'Gagal memperbarui foto profile',
-                    'status' => $response->status()
+                    'status' => $response->getStatusCode()
                 ];
             }
 
-        } catch (\Exception $e) {
-            Log::error('Profile image update API error', [
-                'message' => $e->getMessage()
+        } catch (RequestException $e) {
+            Log::error('Guzzle request exception', [
+                'message' => $e->getMessage(),
+                'code' => $e->getCode()
             ]);
+
+            // Check if we have a response
+            if ($e->hasResponse()) {
+                $response = $e->getResponse();
+                $statusCode = $response->getStatusCode();
+                $body = $response->getBody()->getContents();
+
+                Log::error('Guzzle error response', [
+                    'status' => $statusCode,
+                    'body' => $body
+                ]);
+
+                return [
+                    'success' => false,
+                    'message' => 'Gagal memperbarui foto profile: ' . $e->getMessage(),
+                    'status' => $statusCode
+                ];
+            }
 
             return [
                 'success' => false,
                 'message' => 'Terjadi kesalahan saat menghubungi server',
+                'status' => 500
+            ];
+
+        } catch (\Exception $e) {
+            Log::error('Profile image update general error', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return [
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat memperbarui foto profile',
                 'status' => 500
             ];
         }

@@ -24,7 +24,7 @@ const Register = () => {
         <AuthLayout
             title="Lengkapi data untuk"
             subtitle="membuat akun"
-            illustration="storage/assets/images/Illustrasi Login.png"
+            illustration="images/illustrasi-login.png"
             illustrationAlt="Registration Illustration"
         >
             {/* Registration Form */}

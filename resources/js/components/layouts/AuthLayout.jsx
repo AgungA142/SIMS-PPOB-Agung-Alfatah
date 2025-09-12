@@ -4,7 +4,7 @@ const AuthLayout = ({
     title,
     subtitle,
     children,
-    illustration = "storage/assets/images/Illustrasi Login.png",
+    illustration = "images/illustrasi-login.png",
     illustrationAlt = "Illustration"
 }) => {
     return (
@@ -16,7 +16,7 @@ const AuthLayout = ({
                     <div className="text-center mb-8">
                         <div className="flex items-center justify-center mb-6">
                             <div className="w-6 h-6 bg-red-500 rounded-sm flex items-center justify-center text-white font-bold text-sm mr-2">
-                                <img src="storage/assets/images/logo.png" alt="Logo" className="w-full h-full object-contain" />
+                                <img src="images/logo.png" alt="Logo" className="w-full h-full object-contain" />
                             </div>
                             <span className="text-lg font-semibold">SIMS PPOB</span>
                         </div>
